@@ -1,0 +1,27 @@
+# PROJECT_STATE.md — ConsultBook Live State
+
+- **Current Development Day:** Day 01 (Member 01 Foundation)
+- **Last Updated:** 2026-12-28
+- **Environment Observed (Member 01 machine):**
+  - OS: Windows 10.0.26300 (x64)
+  - PowerShell: 5.1.26100.10248
+  - Node.js: `v24.21.0`
+  - npm: `11.19.0`
+  - Package manager: `winget` available (`choco`, `scoop` not found)
+  - Local `mongod`: not installed (Atlas is the project database strategy)
+- **Installed AI Skills:** 13 verified skills in `.agents/skills/` (see `.agents/SKILLS_MAP.md`); 10 manual reference entries in `full-stack-dev-skills-main/` (see `skills_mapping.md`).
+- **Completed Work (Member 01 – Day 01):**
+  - Workspace rules, context, state files initialized
+  - Both reference PDFs analyzed (`CSC 1051-Assignment.pdf` and `ConsultBook_Project_Guide (3).pdf`)
+  - Backend foundation & auth/RBAC foundation implemented (in progress during this run)
+  - One-command installer (`install.ps1`, `install.sh`, `scripts/verify-setup.mjs`) and `docs/system_requirements.md` created
+  - Day 01 docs, contracts, collaboration rules, logs, and Member 02 / 03 task assignments created
+- **Integration Dependencies (Pending):**
+  - Member 02 must implement `backend/models/User.js`, `LecturerProfile.js`, `AvailabilitySlot.js`, `Booking.js` and configure MongoDB Atlas URI.
+  - Member 03 must scaffold the React + Vite frontend inside `frontend/` and consume `docs/api_contracts.md` with mock data.
+- **Open Clarifications for Lecturer (from Guide §1.3):**
+  - Official submission deadline & platform (Dec 31 is internal team target)
+  - Assessment rubric / mark distribution
+  - Report & presentation length/format
+  - Topic-approval Google Form status
+  - Repository visibility (public/private) & whether deployment is strictly mandatory despite "(Optional)" heading

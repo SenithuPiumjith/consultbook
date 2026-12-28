@@ -1,0 +1,46 @@
+# Member 01 Development Log — System Lead & Backend Engineer
+
+- **Development day:** Day 01 (`2026-12-28`)
+- **Assigned tasks:**
+  - Analyze lecturer brief (`CSC 1051-Assignment.pdf`) and project guide (`ConsultBook_Project_Guide (3).pdf`)
+  - Establish project architecture and shared folder structure
+  - Implement Express backend foundation & health endpoint
+  - Implement authentication & RBAC foundation (without creating a competing `User` model)
+  - Create one-command installation system (`install.ps1`, `install.sh`, `scripts/verify-setup.mjs`, `docs/system_requirements.md`, `.env.example`)
+  - Define API contracts, database contracts, collaboration rules, shared collaboration doc, individual logs, and Member 02 / 03 Day 01 task assignments
+- **Completed tasks:**
+  - Workspace control files created (`.agents/WORKSPACE_RULES.md`, `.agents/PROJECT_CONTEXT.md`, `.agents/PROJECT_STATE.md`)
+  - Reference PDFs analyzed; conflicts & open questions documented in `docs/project_requirements.md`
+  - Shared folder structure & placeholders created (`backend/`, `frontend/` placeholder, `docs/`, `scripts/`, `resources/`, `.github/`)
+  - Backend foundation implemented (`package.json`, `app.js`, `server.js`, `config/env.js`, `config/db.js`, `routes/index.js` + 6 module routers, `errorHandler.js`, `validate.js`, `validateObjectId.js`, `ApiError.js`)
+  - Auth/RBAC foundation implemented (`utils/password.js`, `utils/generateToken.js`, `middleware/auth.js`, `controllers/authController.js`, `routes/authRoutes.js`)
+  - One-command installer system implemented & tested on Windows (`install.ps1`, `install.sh`, `scripts/verify-setup.mjs`, `docs/system_requirements.md`, `.env.example`, `backend/.env.example`, `frontend/.env.example`)
+  - Contracts, collaboration docs, logs, Member 02/03 task sheets, `.gitignore`, `README.md`, and `local_instructions.txt` created
+- **Files created:**
+  - `.agents/WORKSPACE_RULES.md`, `.agents/PROJECT_CONTEXT.md`, `.agents/PROJECT_STATE.md`
+  - `.gitignore`, `.env.example`, `README.md`, `local_instructions.txt`, `.github/pull_request_template.md`, `resources/README.md`
+  - `install.ps1`, `install.sh`, `scripts/verify-setup.mjs`
+  - `backend/package.json`, `backend/package-lock.json`, `backend/.env.example`, `backend/app.js`, `backend/server.js`
+  - `backend/config/env.js`, `backend/config/db.js`
+  - `backend/utils/ApiError.js`, `backend/utils/password.js`, `backend/utils/generateToken.js`
+  - `backend/middleware/errorHandler.js`, `backend/middleware/validate.js`, `backend/middleware/validateObjectId.js`, `backend/middleware/auth.js`
+  - `backend/controllers/authController.js`
+  - `backend/routes/index.js`, `authRoutes.js`, `studentRoutes.js`, `lecturerRoutes.js`, `availabilityRoutes.js`, `bookingRoutes.js`, `adminRoutes.js`
+  - `backend/models/README.md`, `backend/services/README.md`, `backend/seed/README.md`, `backend/tests/day01.test.js`
+  - `frontend/README.md`, `frontend/.env.example`
+  - `docs/project_requirements.md`, `docs/system_requirements.md`, `docs/api_contracts.md`, `docs/database_contracts.md`, `docs/collaboration_rules.md`, `docs/member_collaboration.md`
+  - `docs/logs/member01_log.md`, `docs/logs/member02_log.md`, `docs/logs/member03_log.md`
+  - `docs/tasks/member02_day01.md`, `docs/tasks/member03_day01.md`
+- **Files modified:** None (greenfield Day 01 scaffold; pre-existing `.agents/SKILLS_MAP.md`, `skills_mapping.md`, `full-stack-dev-skills-main/`, and PDFs preserved untouched)
+- **Tests performed:**
+  - Executed `powershell -ExecutionPolicy Bypass -File .\install.ps1` (installs backend deps, creates `.env` templates safely, runs `npm test`, runs `scripts/verify-setup.mjs`)
+- **Test results:**
+  - `backend/tests/day01.test.js`: **8/8 passed, 0 failed** (`bcryptjs`, JWT, `protect`, `authorize`, `authController`, `errorHandler`, `validateObjectId`, HTTP `/api/health`, 404 JSON, `/api/auth/register` validation)
+  - Installer verification: **`STATUS: INSTALLATION PARTIALLY SUCCESSFUL`** (exit code 2 from `verify-setup.mjs` — expected because `frontend/package.json`, `MONGODB_URI`, `JWT_SECRET`, and Member 02's `backend/models/User.js` are still pending)
+  - Note: `npm install` reported 4 audit advisories (2 moderate, 2 critical) in backend dependencies; left for review rather than running `--force`.
+  - Limitation: `install.sh` was not tested on macOS/Linux (authored on Windows). Live MongoDB Atlas connection was not tested (no URI configured).
+- **Dependencies:** Member 02 (`backend/models/User.js` + MongoDB Atlas URI); Member 03 (`frontend/package.json` scaffold)
+- **Blockers:** Live auth DB integration & Atlas connectivity await Member 02's `User.js` and private `MONGODB_URI`.
+- **Requested changes:** None yet.
+- **Integration notes:** Zero competing `User.js` model created; `/api/auth/*` returns `503` until `backend/models/User.js` is added.
+- **Next tasks:** Manual Git setup/commit/push, configure local `JWT_SECRET` & Atlas `MONGODB_URI`, distribute foundation to Members 02 & 03, confirm open lecturer questions.

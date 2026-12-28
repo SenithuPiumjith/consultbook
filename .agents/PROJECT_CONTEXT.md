@@ -1,0 +1,22 @@
+# PROJECT_CONTEXT.md — ConsultBook Compact Summary
+
+- **Project:** ConsultBook — University Lecturer Consultation Booking System
+- **Course:** CSC 1051 – Full-Stack Fundamental Laboratory (University of Sri Jayewardenepura, Final Group Project, 60% assessment)
+- **Methodology:** Agile (7-day plan: Dec 25–31, 2026; 3 short iterations + Dec 31 contingency buffer)
+- **Primary Reference PDFs (verified on disk):**
+  - `ConsultBook_Project_Guide (3).pdf` (Guide v1.0, Dec 24, 2026, 157 pp.) *(note: prompt text mentions `(2)`; actual file is `(3)`)*
+  - `CSC 1051-Assignment.pdf` (Official lecturer brief — highest authority)
+- **Team Roles (3 members):**
+  - **Member 01:** System Lead & Backend Engineer (architecture, backend scaffold, auth/RBAC, middleware, admin API, contracts, docs, installer, integration)
+  - **Member 02:** Database & Booking Backend Engineer (Atlas, Mongoose models, lecturer profiles, availability CRUD, booking CRUD & conflict prevention, seed scripts)
+  - **Member 03:** Frontend & QA Engineer (React + Vite + Bootstrap 5 UI, routing, services, mock data, dashboards, test cases, user guide, report compilation)
+- **Tech Stack (JavaScript throughout):**
+  - Frontend: React.js + Vite + React Router + Axios + Bootstrap 5 / react-bootstrap + custom CSS
+  - Backend: Node.js + Express.js + dotenv + cors + bcryptjs + jsonwebtoken + express-validator
+  - Database: MongoDB (MongoDB Atlas M0 free tier) + Mongoose
+  - Dev/Test: nodemon, Node built-in test runner (`node --test`) for foundation tests, Postman for API testing
+- **Core Entities (4 collections):** `users`, `lecturerprofiles`, `availabilityslots`, `bookings`
+- **Core CRUD Entities (MANDATORY PDF §4.4):** `AvailabilitySlots` (hard delete when no active booking) and `Bookings` (cancel active; soft delete `isDeleted: true` for Cancelled/Rejected)
+- **Roles:** `student`, `lecturer`, `admin`
+- **Ports (Dev):** Frontend `http://localhost:5173`, Backend `http://localhost:5000`
+- **API Base:** `/api` (34 endpoints + `GET /api/health`)
