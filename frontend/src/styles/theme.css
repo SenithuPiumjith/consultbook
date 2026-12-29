@@ -1,0 +1,99 @@
+:root {
+  --navy: #0b1f3a;
+  --royal: #1f4fd8;
+  --cyan: #00b8d9;
+  --surface: #eef3fa;
+  --bg-page: #f6f8fc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+
+  --status-pending: #d9a400;
+  --status-approved: #2e9e5b;
+  --status-rejected: #d14343;
+  --status-cancelled: #6b7280;
+
+  /* Bootstrap 5 theme overrides */
+  --bs-primary: #1f4fd8;
+  --bs-primary-rgb: 31, 79, 216;
+  --bs-link-color: #1f4fd8;
+  --bs-link-hover-color: #163ba5;
+  --bs-body-bg: #f6f8fc;
+  --bs-body-color: #0f172a;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-navbar {
+  background-color: var(--navy);
+}
+
+.cb-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cb-navbar .nav-link.active {
+  color: var(--cyan) !important;
+  font-weight: 600;
+}
+
+.cb-accent-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--royal), var(--cyan));
+}
+
+.cb-main {
+  flex: 1 0 auto;
+  max-width: 1140px;
+}
+
+.cb-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 0.75rem;
+}
+
+.cb-surface {
+  background-color: var(--surface);
+  border: 1px solid #d4dfee;
+  border-radius: 0.75rem;
+}
+
+.cb-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #dbe4f0;
+  color: var(--text-muted);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--royal);
+  --bs-btn-border-color: var(--royal);
+  --bs-btn-hover-bg: #183fae;
+  --bs-btn-hover-border-color: #183fae;
+  --bs-btn-active-bg: #14348f;
+  --bs-btn-active-border-color: #14348f;
+}
+
+.auth-card {
+  max-width: 460px;
+  width: 100%;
+}
+
+@media (max-width: 576px) {
+  .cb-main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
