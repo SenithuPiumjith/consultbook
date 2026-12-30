@@ -1,14 +1,29 @@
 # Member 03 Development Log — Frontend & QA Engineer
 
 - **Development day:** Day 01
-- **Assigned tasks:** See [`docs/tasks/member03_day01.md`](../tasks/member03_day01.md) *(not started — awaiting Member 03 update)*
-- **Completed tasks:** *(none yet)*
-- **Files created:** *(none yet)*
-- **Files modified:** *(none yet)*
-- **Tests performed:** *(none yet)*
-- **Test results:** *(none yet)*
-- **Dependencies:** Member 01 shared foundation, `docs/api_contracts.md`, and `GET /api/health`
-- **Blockers:** *(record any blockers here)*
-- **Requested changes:** *(report any shared-file or contract requests to Member 01)*
-- **Integration notes:** *(use mock data matching `docs/api_contracts.md` to work independently of Member 02)*
-- **Next tasks:** Complete Day 01 tasks in `docs/tasks/member03_day01.md`
+- **Assigned tasks:** See [`docs/tasks/member03_day01.md`](../tasks/member03_day01.md) and `ConsultBook_Project_Guide (3).pdf` (`D1-M3-1` to `D1-M3-6`).
+- **Completed tasks:**
+  - Installed and mapped frontend/UI/QA skills in `.agents/skills/` and created `SKILLS_MAP.md`.
+  - Initialized React + Vite (JavaScript) frontend inside `frontend/` with `react-router-dom`, `axios`, `bootstrap`, and `react-bootstrap` (preserving `frontend/.env.example`, copied to `frontend/.env`).
+  - Created folder structure: `src/{components,layouts,pages,routes,services,styles,utils}` and `pages/{auth,student,lecturer,admin}`.
+  - Added `src/styles/theme.css` with ConsultBook palette (`#0B1F3A`, `#1F4FD8`, `#00B8D9`) and imported Bootstrap CSS before custom CSS in `src/main.jsx`.
+  - Built `src/layouts/MainLayout.jsx` (responsive Navbar + Footer) and `src/routes/AppRoutes.jsx` covering all required routes (`/`, `/login`, `/register`, `/student`, `/lecturers`, `/lecturers/:id`, `/book/:slotId`, `/student/bookings`, `/lecturer`, `/lecturer/availability`, `/lecturer/requests`, `/admin`, `/admin/users` inline placeholder, `/admin/bookings`, `/unauthorized`, `*` 404).
+  - Built `src/utils/validators.js`, `src/pages/auth/LoginPage.jsx`, and `src/pages/auth/RegisterPage.jsx` with client-side validation and inline Bootstrap feedback (`aria-describedby`).
+  - Created reusable foundation components: `AlertMessage.jsx`, `StatusBadge.jsx`, `ConfirmModal.jsx`, `EmptyState.jsx`, `PageSpinner.jsx`.
+  - Created `src/services/api.js` (shared Axios instance reading `import.meta.env.VITE_API_URL`) and temporary `GET /health` check in `src/pages/Home.jsx`.
+  - Created `src/services/mockData.js` mirroring `docs/api_contracts.md` (`v1.0`) for parallel UI development.
+  - Built Day 01 preview/foundation pages for student, lecturer, and admin views (excluding Member 01's `pages/admin/UserManagement.jsx` and `services/adminService.js`).
+  - Created `docs/test-cases.md` with `TC-01` to `TC-34` from Project Guide Chapter 16.
+  - Created `local_instructions.txt` (gitignored) with manual Git, Kanban board, and verification steps.
+- **Files modified (existing):** `docs/logs/member03_log.md` only. No `backend/`, installer, shared contract, or Member 01/02 files were modified.
+- **Tests performed:** `npm.cmd run build` inside `frontend/` (Vite v8.4.6 production build).
+- **Test results:** Passed — 412 modules transformed, built in 7.47s (`dist/index.html` 0.44 kB, `dist/assets/index-D4sJ_39l.css` 231.79 kB, `dist/assets/index-BVh7V-2p.js` 389.12 kB). Exit code `0`.
+- **Dependencies:** Share `frontend/package.json` with Member 01 so `docs/system_requirements.md` and the one-command installer stay current. `VITE_API_URL=http://localhost:5000/api` is the only frontend env variable.
+- **Blockers / Notes:**
+  - PowerShell execution policy blocks `npm.ps1` on this machine; use `npm.cmd` (or Command Prompt / Git Bash) without changing system execution policy.
+  - `ConsultBook_Project_Guide (3).pdf` Ch. 11.8 example shows `{ "status": "Approved" }` for `PATCH /api/bookings/:id/status`, while Ch. 7 and `docs/api_contracts.md` (`v1.0`) specify `{ "bookingStatus": "Approved" | "Rejected", "lecturerNote"? }`. Frontend follows `docs/api_contracts.md`.
+- **Manual actions remaining:**
+  - Set up GitHub Projects Kanban board (`Backlog`, `Ready`, `In Progress`, `In Review`, `Testing`, `Done`) with P0/P1 issues (`local_instructions.txt`).
+  - Run backend (`npm.cmd run dev` in `backend/`) and frontend (`npm.cmd run dev` in `frontend/`) together to verify `"API OK"` on `http://localhost:5173`.
+  - Push `feature/frontend` branch and open a PR into `develop` (no Git commands were executed by the AI agent).
+- **Next tasks:** Day 02 (`AuthContext`, Axios interceptors, `ProtectedRoute`, connect Login/Register to live API, profile pages, execute `TC-01`–`TC-08`).
